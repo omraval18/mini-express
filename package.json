@@ -1,17 +1,24 @@
 {
   "name": "mini-express",
   "version": "1.0.0",
-  "description": "",
+  "description": "Lightweight Express-like framework built from Node core modules",
   "main": "index.js",
   "directories": {
     "example": "examples",
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "node examples/basic.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "typescript": "^6.0.3"
+  },
+  "types": "index.d.ts"
 }

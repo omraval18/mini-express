@@ -1,11 +1,9 @@
 'use strict';
 
-const { parse } = require('node:url');
-
 function decorateRequest(req) {
-  const parsed = parse(req.url, true);
+  const parsed = new URL(req.url, 'http://localhost');
   req.path = parsed.pathname || '/';
-  req.query = parsed.query || {};
+  req.query = Object.fromEntries(parsed.searchParams.entries());
   req.params = {};
   req.body = undefined;
   return req;
