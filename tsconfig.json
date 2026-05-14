@@ -8,5 +8,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["examples/typescript.ts", "index.d.ts"]
+  "include": ["examples/*.ts", "index.d.ts"]
 }

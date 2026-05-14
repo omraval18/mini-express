@@ -11,13 +11,19 @@ function compilePath(path) {
 
   const parts = path.split('/').filter(Boolean);
   const keys = [];
+
   const pattern = parts
     .map((part) => {
-      if (part.startsWith(':')) {
-        keys.push(part.slice(1));
-        return '([^/]+)';
+      if (!part.startsWith(':')) return escapeRegex(part);
+
+      const key = part.slice(1);
+      if (key.endsWith('*')) {
+        keys.push(key.slice(0, -1));
+        return '(.+)';
       }
-      return escapeRegex(part);
+
+      keys.push(key);
+      return '([^/]+)';
     })
     .join('/');
 

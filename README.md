@@ -16,6 +16,7 @@ A lightweight Express-compatible framework built from scratch with Node.js core 
 - Nested routers (`mini.Router()` + `app.use('/prefix', router)`)
 - Static file middleware (`mini.static(dir)`)
 - JSON body parser (`mini.json()`)
+- Next.js-like file-based API routing (`app.useFileRoutes`, `mini.fileRoutes`)
 - Built-in 404 JSON response
 - TypeScript declarations (`index.d.ts`)
 
@@ -47,26 +48,23 @@ app.listen(3000, () => {
 });
 ```
 
-## Router example
+## File-based API routes
+
+`examples/api/users/[id].js` maps to `GET /api/users/:id`.
 
 ```js
+const path = require('node:path');
 const mini = require('./index');
+
 const app = mini();
-const router = mini.Router();
-
-router.get('/:id', (req, res) => {
-  res.json({ id: req.params.id });
-});
-
-app.use('/users', router);
+app.useFileRoutes(path.join(__dirname, 'api'), { basePath: '/api' });
 ```
 
-## Settings
-
-```js
-app.set('env', 'development');
-console.log(app.getSetting('env'));
-```
+Supported conventions:
+- `index.js` => directory root route
+- `[id].js` => dynamic param `:id`
+- `[...slug]/index.js` => catch-all param `:slug*`
+- named exports: `get`, `post`, `put`, `patch`, `delete`
 
 ## Scripts
 
@@ -79,6 +77,8 @@ console.log(app.getSetting('env'));
 - `examples/basic.js`
 - `examples/router.js`
 - `examples/auth.js`
+- `examples/rest-api.js`
+- `examples/file-routes.js`
 - `examples/typescript.ts`
 
 ## Notes

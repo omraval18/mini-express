@@ -4,6 +4,7 @@ const http = require('node:http');
 const Router = require('./router');
 const decorateRequest = require('./request');
 const decorateResponse = require('./response');
+const { registerFileRoutes } = require('./file-routes');
 
 class Application extends Router {
   constructor() {
@@ -18,6 +19,11 @@ class Application extends Router {
 
   getSetting(key) {
     return this.settings.get(key);
+  }
+
+  useFileRoutes(apiDir, options = {}) {
+    registerFileRoutes(this, apiDir, options);
+    return this;
   }
 
   listen(port, callback) {
